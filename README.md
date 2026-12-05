@@ -17,6 +17,7 @@ People in Bangladesh lose money to fake SMS, calls, links and “customer suppor
 - **5-step complaint wizard** with validation; blocks entry of real PIN/OTP values
 - **Complaint preview** in Bangla: copy to clipboard, PDF (print → “Save as PDF”), official-help dialog, save
 - **Complaint tracker** with a 6-stage *simulated* timeline (demo “next step” button); data kept in `localStorage`
+- **Official support routing** with provider-specific official-source links; Nagad uses a verification fallback rather than an unverified number
 - **Safety learning** — 6 lessons with detail pages
 - **Institution dashboard** with anonymized dummy data and a provider filter
 - Responsive: mobile bottom navigation, desktop top navigation; keyboard-friendly, labelled controls, visible focus, reduced-motion support
@@ -63,6 +64,7 @@ src/assets      (reserved)
 - The risk analysis is a simple keyword/pattern heuristic, not a fraud model; it is informational only.
 - Fee results do not compare against real tariffs.
 - Complaints are saved only in the browser’s `localStorage`; nothing is submitted anywhere.
+- The official-support page opens provider/regulator websites in a new tab; it does not call, submit, or transmit complaint data.
 - The “PDF” button uses the browser print dialog.
 - Google Fonts (Noto Sans Bengali) is loaded from the network; a system Bengali font is the fallback offline.
 
@@ -77,6 +79,13 @@ React, ReactDOM, Vite, @vitejs/plugin-react, Vitest, jsdom, React Testing Librar
 
 ## SDG alignment
 Primary **SDG 1 — No Poverty, Target 1.4** (access to financial services). Secondary: **SDG 8.10**, **SDG 10**, **SDG 16**.
+
+## Verified support sources used in the prototype
+
+- [bKash security guidance](https://www.bkash.com/en/page/security-tips) lists helpline 16247.
+- [Rocket official FAQ](https://www.dutchbanglabank.com/rocket/faq.html) lists customer service 16216.
+- [Bangladesh Police hotline list](https://www.police.gov.bd/en/hot_line_number) lists 999 as the national emergency service.
+- Nagad is intentionally shown with an official-app/website verification fallback until its current number is confirmed directly from Nagad.
 
 ## License
 Released under the [MIT License](LICENSE).

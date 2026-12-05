@@ -84,7 +84,7 @@ export const LESSONS = [
 // Simulated list — users must confirm numbers from the provider's official app/website.
 export const EMERGENCY_CHANNELS = [
   { name: 'bKash হেল্পলাইন', number: '16247' },
-  { name: 'Nagad হেল্পলাইন', number: '16167' },
+  { name: 'Nagad হেল্পলাইন', number: null },
   { name: 'Rocket হেল্পলাইন', number: '16216' },
   { name: 'জাতীয় জরুরি সেবা', number: '999' },
 ];

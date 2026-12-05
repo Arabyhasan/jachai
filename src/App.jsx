@@ -10,6 +10,7 @@ import Preview from './pages/Preview';
 import Tracker from './pages/Tracker';
 import { Learn, Article } from './pages/Learn';
 import Dashboard from './pages/Dashboard';
+import Support from './pages/Support';
 import { ErrorState } from './components/States';
 import Button from './components/Button';
 
@@ -27,6 +28,7 @@ export default function App() {
   else if (route === '/learn') { page = <Learn />; title = 'নিরাপদ লেনদেন শিখুন'; }
   else if (route.startsWith('/learn/')) { page = <Article id={route.slice(7)} />; title = 'টিপস বিস্তারিত'; back = '/learn'; }
   else if (route === '/institution') { page = <Dashboard />; title = 'প্রতিষ্ঠানের ড্যাশবোর্ড'; wide = true; }
+  else if (route === '/support') { page = <Support />; title = 'অফিসিয়াল সহায়তা'; }
   else { page = <ErrorState title="পাতাটি পাওয়া যায়নি" actions={<Button to="/home">হোমে যান</Button>}>এই ঠিকানায় কিছু নেই।</ErrorState>; title = ''; }
   return <Layout route={route} title={title} back={back} wide={wide}>{page}</Layout>;
 }

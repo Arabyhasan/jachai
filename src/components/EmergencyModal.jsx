@@ -15,12 +15,13 @@ export default function EmergencyModal() {
       <Banner kind="warn" icon="alert">সিমুলেটেড তালিকা। কল করার আগে প্রদানকারীর অফিসিয়াল অ্যাপ বা ওয়েবসাইট থেকে নম্বর নিশ্চিত করুন।</Banner>
       <ul className="contacts">
         {EMERGENCY_CHANNELS.map((c) => (
-          <li key={c.name}><span>{c.name}</span><strong><Icon name="phone" size={16} /> {c.number}</strong></li>
+          <li key={c.name}><span>{c.name}</span><strong>{c.number ? <><Icon name="phone" size={16} /> {c.number}</> : 'অ্যাপে যাচাই করুন'}</strong></li>
         ))}
       </ul>
       <p className="muted">ব্যাংক বা MFI হলে কার্ডের পেছনের বা অফিসিয়াল অ্যাপের হেল্পলাইন ব্যবহার করুন।</p>
       <div className="stack">
-        <Button onClick={() => { close(); navigate('/complaint'); }}>অভিযোগ তৈরি করুন</Button>
+        <Button onClick={() => { close(); navigate('/support'); }}>অফিসিয়াল সহায়তা খুলুন</Button>
+        <Button variant="secondary" onClick={() => { close(); navigate('/complaint'); }}>অভিযোগ তৈরি করুন</Button>
         <Button variant="ghost" onClick={close}>বন্ধ করুন</Button>
       </div>
     </Modal>

@@ -107,3 +107,12 @@ test('unknown route and empty states have exits', () => {
   setup('/nope');
   expect(screen.getByRole('link', { name: 'হোমে যান' })).toBeInTheDocument();
 });
+
+test('official support route avoids unverified numbers', () => {
+  setup('/support');
+  expect(screen.getByText('16247')).toBeInTheDocument();
+  expect(screen.getByText('16216')).toBeInTheDocument();
+  expect(screen.getByText('অ্যাপে যাচাই করুন')).toBeInTheDocument();
+  expect(screen.getByText('999')).toBeInTheDocument();
+  expect(screen.queryByText('16167')).not.toBeInTheDocument();
+});
